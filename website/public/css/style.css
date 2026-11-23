@@ -1214,3 +1214,308 @@ footer a:hover {
     transform: none;
   }
 }
+
+/* ── Splash screen (Simple creative full-viewport wake-up) ── */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg);
+  transition:
+    transform 0.7s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.55s ease,
+    visibility 0.7s;
+  animation: splash-auto-out 500ms ease 5s forwards;
+}
+
+.splash.is-done {
+  transform: translateY(-100%);
+  opacity: 0.25;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash.is-gone {
+  display: none;
+}
+
+@keyframes splash-auto-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Edge-to-edge live voice waveform canvas */
+.splash-wave-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Full-viewport acoustic ripples expanding from companion */
+.splash-ripples {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.splash-ripples span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 92vh);
+  height: min(92vw, 92vh);
+  border-radius: 50%;
+  border: 1px solid rgba(90, 162, 255, 0.16);
+  transform: translate(-50%, -50%) scale(0.22);
+  opacity: 0;
+}
+
+.splash.is-awake .splash-ripples span:nth-child(1) {
+  animation: page-ripple 2.8s ease-out 0.15s infinite;
+}
+.splash.is-awake .splash-ripples span:nth-child(2) {
+  animation: page-ripple 2.8s ease-out 1.05s infinite;
+}
+.splash.is-awake .splash-ripples span:nth-child(3) {
+  animation: page-ripple 2.8s ease-out 1.95s infinite;
+}
+
+@keyframes page-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Clean centered stage */
+.splash-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+}
+
+.splash-bot {
+  width: clamp(240px, 42vh, 340px);
+  opacity: 0;
+  transform: translateY(24px) scale(0.92);
+  transition:
+    opacity 0.55s ease,
+    transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.splash.is-awake .splash-bot {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.fidally-model {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Front base screen loading bar */
+.bot-screen-prog {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.splash.is-awake .bot-screen-prog {
+  animation: screen-fill 2.3s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
+}
+
+@keyframes screen-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  65% {
+    transform: scaleX(0.8);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Head subtle curious tilt */
+.bot-head-grp {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+.splash.is-awake .bot-head-grp {
+  animation: head-greet 2.2s ease-in-out 0.45s forwards;
+}
+
+@keyframes head-greet {
+  0% {
+    transform: rotate(0deg);
+  }
+  28% {
+    transform: rotate(-5deg);
+  }
+  62% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Eyes wake-up open + blink */
+.bot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(0.1);
+}
+
+.splash.is-awake .bot-eye {
+  animation: eye-wake 2.3s ease-in-out 0.4s forwards;
+}
+
+@keyframes eye-wake {
+  0% {
+    transform: scaleY(0.1);
+  }
+  18% {
+    transform: scaleY(1);
+  }
+  52% {
+    transform: scaleY(1);
+  }
+  58% {
+    transform: scaleY(0.12);
+  }
+  66% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* Outstretched welcoming arms gentle wave */
+.bot-arm--l {
+  transform-box: fill-box;
+  transform-origin: 95% 50%;
+}
+
+.bot-arm--r {
+  transform-box: fill-box;
+  transform-origin: 5% 50%;
+}
+
+.splash.is-awake .bot-arm--l {
+  animation: arm-wave-l 1.6s ease-in-out 0.6s 1;
+}
+
+.splash.is-awake .bot-arm--r {
+  animation: arm-wave-r 1.6s ease-in-out 0.6s 1;
+}
+
+@keyframes arm-wave-l {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(13deg);
+  }
+  60% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes arm-wave-r {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-15deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+}
+
+/* Chest speaker subtle voice ripple */
+.spk-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.splash.is-awake .spk-w1 {
+  animation: spk-ripple 1.8s ease-out 0.65s infinite;
+}
+
+.splash.is-awake .spk-w2 {
+  animation: spk-ripple 1.8s ease-out 1.25s infinite;
+}
+
+@keyframes spk-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+/* Clean wordmark below companion */
+.splash-word {
+  width: clamp(150px, 19vw, 205px);
+  height: auto;
+  display: block;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease 0.35s, transform 0.45s ease 0.35s;
+}
+
+.splash.is-awake .splash-word {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 560px) {
+  .splash-bot {
+    width: 210px;
+  }
+  .splash-word {
+    width: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-bot,
+  .splash-word {
+    opacity: 1;
+    transform: none;
+  }
+  .bot-eye,
+  .bot-screen-prog {
+    transform: scale(1);
+  }
+}
