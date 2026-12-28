@@ -1408,7 +1408,7 @@
   const contactForm = $("#contactForm");
   const contactStatus = $("#contactStatus");
   const copyMailBtn = $("#copyMailBtn");
-  const contactEmailAddr = "fidallycompanion@gmail.com";
+  const contactEmailAddr = "hellofidaly@gmail.com";
 
   const openContact = () => {
     if (!contactModal) return;

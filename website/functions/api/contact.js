@@ -67,7 +67,7 @@ export function onRequest() {
 }
 
 async function forwardContactEmail(env, { name, email, topic, message, sentAt }) {
-  const to = env.CONTACT_TO || "fidallycompanion@gmail.com";
+  const to = env.CONTACT_TO || "hellofidaly@gmail.com";
   const text = `Topic: ${topic}\nName: ${name}\nEmail: ${email}\nSent: ${sentAt}\n\n${message}\n`;
   const html = `
   <div style="font-family:Arial,sans-serif;background:#040a1e;padding:28px;color:#e8eeff">
