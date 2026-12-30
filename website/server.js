@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, "public");
 const DATA_DIR = path.join(__dirname, "data");
 const WAITLIST_FILE = path.join(DATA_DIR, "waitlist.json");
+const CONTACTS_FILE = path.join(DATA_DIR, "contacts.json");
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "10kb" }));
@@ -64,6 +65,34 @@ app.post("/api/waitlist", async (req, res, next) => {
         ? "Thank you! You are on the list: " + email
         : "You are already on the list: " + email,
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.post("/api/contact", async (req, res, next) => {
+  try {
+    const name = String(req.body?.name || "").trim().slice(0, 120);
+    const email = String(req.body?.email || "").trim().toLowerCase().slice(0, 254);
+    const topic = String(req.body?.topic || "General").trim().slice(0, 48);
+    const message = String(req.body?.message || "").trim().slice(0, 2000);
+    if (!name || !email || !EMAIL_RE.test(email) || !message) {
+      return res
+        .status(400)
+        .json({ ok: false, message: "Please fill in your name, a valid email, and a message." });
+    }
+    const job = queue.then(async () => {
+      await fs.mkdir(DATA_DIR, { recursive: true });
+      let list = [];
+      try {
+        list = JSON.parse(await fs.readFile(CONTACTS_FILE, "utf8"));
+      } catch {}
+      list.push({ name, email, topic, message, sentAt: new Date().toISOString() });
+      await fs.writeFile(CONTACTS_FILE, JSON.stringify(list, null, 2));
+    });
+    queue = job.catch(() => {});
+    await job;
+    res.json({ ok: true, message: "Message received! Team Zentra will reply soon." });
   } catch (err) {
     next(err);
   }

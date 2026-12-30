@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FIDALLY – Your faithful AI companion</title>
+    <title>FIDALLY – Your Faithful AI Companion</title>
 
-    <!-- SEO and social preview -->
+    <!-- SEO & Social Preview -->
     <meta
       name="description"
-      content="FIDALLY is a physical AI companion with a mobile app. It listens, responds, writes your diary, sets reminders, switches modes, plays music and keeps your data private."
+      content="FIDALLY is a physical AI companion paired with a dedicated mobile app. Talk naturally about your day—it drafts diary entries, sets reminders, switches Study & Sleep modes, supports daily wellness, and keeps your data local-first."
     />
-    <meta name="theme-color" content="#040a1e" />
+    <meta name="theme-color" content="#030817" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="FIDALLY – Your faithful AI companion" />
+    <meta property="og:title" content="FIDALLY – Your Faithful AI Companion" />
     <meta
       property="og:description"
-      content="A physical AI companion with a mobile app. Talk about your day and stay in control of your data."
+      content="A physical AI companion with a mobile app. Talk about your day, approve what gets saved, and stay in complete control of your data."
     />
     <meta property="og:url" content="https://myfidally.com/" />
     <meta
@@ -28,517 +28,1148 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Splash Screen: Full-viewport wake-up -->
     <div class="splash" id="splash" aria-hidden="true">
-      <!-- Full-width live audio waveform horizon -->
       <canvas class="splash-wave-canvas" id="splashWave"></canvas>
 
-      <!-- Full-viewport expanding acoustic ripples -->
       <div class="splash-ripples">
         <span></span>
         <span></span>
         <span></span>
       </div>
 
-      <!-- Clean centered companion stage -->
       <div class="splash-stage">
-        <div class="splash-bot">
-          <svg
-            class="fidally-model"
-            viewBox="0 0 280 290"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <!-- Soft floor shadow -->
-            <ellipse
-              cx="140"
-              cy="272"
-              rx="96"
-              ry="11"
-              fill="#020614"
-              opacity="0.75"
-            />
-
-            <!-- Rectangular rounded base dock -->
-            <rect
-              x="44"
-              y="188"
-              width="192"
-              height="78"
-              rx="14"
-              fill="#0e1c44"
-              stroke="#2c478f"
-              stroke-width="2"
-            />
-            <!-- Base top surface bevel -->
-            <path
-              d="M54 188 H226 C231.5 188 236 192.5 236 198 V204 H44 V198 C44 192.5 48.5 188 54 188 Z"
-              fill="#15285c"
-            />
-
-            <!-- Front display screen on the base -->
-            <rect
-              x="92"
-              y="209"
-              width="96"
-              height="44"
-              rx="7"
-              fill="#040a1e"
-              stroke="#1e3370"
-              stroke-width="2"
-            />
-            <rect
-              class="bot-screen-bg"
-              x="97"
-              y="214"
-              width="86"
-              height="34"
-              rx="4"
-              fill="#0a1535"
-            />
-            <!-- Loading bar inside the base front screen -->
-            <g class="bot-screen-ui">
-              <rect x="108" y="229" width="64" height="4" rx="2" fill="#1e3370" />
-              <rect
-                class="bot-screen-prog"
-                id="splashProg"
-                x="108"
-                y="229"
-                width="64"
-                height="4"
-                rx="2"
-                fill="#5aa2ff"
-              />
-            </g>
-
-            <!-- Dark blue circular collar ring on top of base -->
-            <ellipse cx="140" cy="186" rx="46" ry="9" fill="#1d4ed8" />
-            <ellipse cx="140" cy="183" rx="46" ry="8" fill="#2f6bff" />
-
-            <!-- Left outstretched arm + cuff + welcoming hand -->
-            <g class="bot-arm bot-arm--l">
-              <rect x="74" y="122" width="16" height="14" rx="6" fill="#0e1c44" stroke="#5aa2ff" stroke-width="2" />
-              <rect x="65" y="120" width="9" height="18" rx="4.5" fill="#15285c" stroke="#5aa2ff" stroke-width="1.8" />
-              <circle cx="57" cy="129" r="8" fill="#0e1c44" stroke="#9fb2dc" stroke-width="1.8" />
-              <path d="M51 124 L47 118 M55 121 L54 114 M60 122 L62 115" stroke="#9fb2dc" stroke-width="2" stroke-linecap="round" />
-            </g>
-
-            <!-- Right outstretched arm + cuff + welcoming hand -->
-            <g class="bot-arm bot-arm--r">
-              <rect x="190" y="122" width="16" height="14" rx="6" fill="#0e1c44" stroke="#5aa2ff" stroke-width="2" />
-              <rect x="206" y="120" width="9" height="18" rx="4.5" fill="#15285c" stroke="#5aa2ff" stroke-width="1.8" />
-              <circle cx="223" cy="129" r="8" fill="#0e1c44" stroke="#9fb2dc" stroke-width="1.8" />
-              <path d="M229 124 L233 118 M225 121 L226 114 M220 122 L218 115" stroke="#9fb2dc" stroke-width="2" stroke-linecap="round" />
-            </g>
-
-            <!-- Plump rounded torso -->
-            <ellipse
-              cx="140"
-              cy="144"
-              rx="52"
-              ry="43"
-              fill="#0e1c44"
-              stroke="#5aa2ff"
-              stroke-width="2"
-            />
-            <!-- Subtle side accent curves on torso -->
-            <path
-              d="M93 158 C100 174 118 184 140 184 C162 184 180 174 187 158"
-              stroke="#2c478f"
-              stroke-width="2"
-              fill="none"
-            />
-
-            <!-- Concentric chest speaker grille + pulsing voice ripples -->
-            <g class="bot-speaker">
-              <circle class="spk-wave spk-w1" cx="140" cy="144" r="18" stroke="#5aa2ff" stroke-width="1.4" fill="none" />
-              <circle class="spk-wave spk-w2" cx="140" cy="144" r="18" stroke="#2f6bff" stroke-width="1.2" fill="none" />
-              <circle cx="140" cy="144" r="15" stroke="#2c478f" stroke-width="1.6" stroke-dasharray="6 3" />
-              <circle cx="140" cy="144" r="10" stroke="#5aa2ff" stroke-width="1.6" stroke-dasharray="5 3" />
-              <circle cx="140" cy="144" r="4.5" fill="#2f6bff" />
-            </g>
-
-            <!-- Spherical head group -->
-            <g class="bot-head-grp">
-              <!-- Left & Right ear pods -->
-              <rect x="86" y="48" width="12" height="32" rx="6" fill="#0e1c44" stroke="#5aa2ff" stroke-width="2" />
-              <rect x="182" y="48" width="12" height="32" rx="6" fill="#0e1c44" stroke="#5aa2ff" stroke-width="2" />
-
-              <!-- Main spherical head -->
-              <circle
-                cx="140"
-                cy="64"
-                r="45"
-                fill="#0e1c44"
-                stroke="#5aa2ff"
-                stroke-width="2"
-              />
-
-              <!-- Recessed circular front visor ring -->
-              <circle
-                cx="140"
-                cy="64"
-                r="29"
-                fill="#040a1e"
-                stroke="#5aa2ff"
-                stroke-width="3"
-              />
-              <circle
-                class="bot-visor-glow"
-                cx="140"
-                cy="64"
-                r="24"
-                fill="#0a1535"
-              />
-
-              <!-- Cute animated eyes inside circular visor -->
-              <g class="bot-eyes">
-                <rect class="bot-eye" x="126" y="57" width="8" height="12" rx="4" fill="#5aa2ff" />
-                <rect class="bot-eye" x="146" y="57" width="8" height="12" rx="4" fill="#5aa2ff" />
-              </g>
-            </g>
-          </svg>
+        <div class="splash-robot-wrap">
+          <div class="splash-robot-glow" aria-hidden="true"></div>
+          <img
+            class="splash-robot-img"
+            src="./images/fidally-robot.jpg"
+            alt="FIDALLY AI companion robot"
+          />
         </div>
 
         <img class="splash-word" src="./images/Wording.png" alt="FIDALLY" />
+        <div class="splash-prog-bar" aria-hidden="true">
+          <span class="splash-prog-fill"></span>
+        </div>
+        <span class="splash-status">Waking up your companion…</span>
+        <span class="splash-by">
+          <span>BY</span>
+          <img
+            class="splash-zt-logo"
+            src="./images/zentra-logo.png"
+            alt="ZENTRA"
+          />
+        </span>
       </div>
+
+      <button class="splash-skip" id="splashSkip" type="button">
+        Skip intro
+      </button>
     </div>
 
-    <nav>
-      <div class="wrap">
+    <!-- Scroll progress indicator -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <div class="wrap nav-inner">
         <a href="#hero" class="brand" aria-label="FIDALLY home">
           <img src="./images/Wording.png" id="main_img" alt="FIDALLY logo" />
         </a>
 
         <div class="links" id="links">
-          <a href="#how">How it works</a><a href="#features">Features</a
-          ><a href="#modes">Modes &amp; Music</a><a href="#privacy">Privacy</a
-          ><a href="#roadmap">Roadmap</a><a href="#team">Team</a>
-          <a href="#join" class="btn p" style="padding: 10px 22px"
-            >Join the Waitlist</a
-          >
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#hardware">Hardware</a>
+          <a href="#wellness">Modes &amp; Wellness</a>
+          <a href="#app">App</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#faq">FAQ</a>
+          <a href="#join" class="btn p nav-cta">Join Waitlist</a>
         </div>
-        <button class="menu" id="menu" aria-label="Open menu">☰</button>
+
+        <button
+          class="menu"
+          id="menu"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="links"
+        >
+          <svg
+            class="icon-menu"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg
+            class="icon-close"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
       </div>
     </nav>
 
-    <main>
-      <section id="hero">
-        <canvas id="net"></canvas>
+    <main id="main-content">
+      <!-- HERO -->
+      <section class="sec-dark" id="hero">
+        <canvas id="net" aria-hidden="true"></canvas>
+        <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--c" aria-hidden="true"></div>
+
         <div class="wrap hero-grid">
-          <div>
-            <img
-              src="./images/Footer Image.png"
-              class="hero-logo"
-              alt="FIDALLY logo"
-            />
+          <div class="hero-copy">
+            <div class="hero-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="pill-brand">FIDELIS + ALLY</span>
+              <span class="pill-sep" aria-hidden="true">·</span>
+              <span>A faithful, trusted companion right by your side</span>
+            </div>
+
             <h1>
               The AI companion that
-              <span class="grad">listens, responds</span> and helps.
+              <span class="grad">listens, responds,</span> and helps.
             </h1>
+
             <p class="lead">
-              FIDALLY is a physical AI companion with its own mobile app. Talk
-              about your day. It writes your diary summaries, sets your
-              reminders, switches modes and plays your music, while keeping your
-              diary data private and under your control.
+              FIDALLY is a physical AI companion paired with its own mobile app.
+              Talk naturally about your day—it drafts dated diary summaries,
+              sets reminders, switches modes, and supports your daily wellness,
+              saving only what you explicitly approve.
             </p>
+
             <div class="cta">
-              <a href="#join" class="btn p">Join the Waitlist</a
-              ><a href="#how" class="btn g">See it in action</a>
+              <a href="#join" class="btn p btn-lg">
+                <span>Join the Waitlist</span>
+                <svg
+                  class="btn-ico"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 10h12M11 5l5 5-5 5" />
+                </svg>
+              </a>
+              <a href="#how" class="btn g btn-lg">
+                <svg
+                  class="btn-ico"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polygon points="7,5 16,10 7,15" />
+                </svg>
+                <span>Try Interactive Demo</span>
+              </a>
             </div>
-          </div>
-          <div class="orb-box" aria-hidden="true">
-            <div class="ring a"></div>
-            <div class="ring b"></div>
-            <div class="orb">
-              <!-- DEVICE / HERO IMAGE: add images/device.png to replace the voice wave -->
-              <img src="./images/device.png" alt="" onerror="this.remove()" />
-              <div class="wave">
-                <b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+
+            <div class="hero-pillars">
+              <div class="pillar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="22" />
+                </svg>
+                <span>Natural Voice</span>
+              </div>
+              <div class="pillar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>Approval-First</span>
+              </div>
+              <div class="pillar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="3" />
+                  <path d="M9 9h6v6H9z" />
+                </svg>
+                <span>On-Device Storage</span>
               </div>
             </div>
-            <div class="chip c1">📓 Diary entry saved</div>
-            <div class="chip c2">⏰ Reminder: Friday 4 PM</div>
-            <div class="chip c3">📚 Study Mode on</div>
+          </div>
+
+          <!-- Interactive Living Companion Stage -->
+          <div class="hero-stage-wrap">
+            <div class="orb-box" id="heroStage">
+              <div class="acoustic-halo h1" aria-hidden="true"></div>
+              <div class="acoustic-halo h2" aria-hidden="true"></div>
+              <div class="liquid-aura" aria-hidden="true"></div>
+
+              <div class="hero-speech" id="heroSpeech" aria-live="polite">
+                Hi! Ready to hear about your day?
+              </div>
+
+              <div class="device-showcase" id="heroDevice">
+                <div class="device-aura" aria-hidden="true"></div>
+                <img
+                  class="robot-stage-img"
+                  src="./images/fidally-robot.jpg"
+                  alt="FIDALLY physical AI companion robot"
+                />
+                <div class="hero-hud" id="heroHud">STUDY MODE · FOCUS · LOCAL SYNC</div>
+              </div>
+
+              <!-- Floating glass status chips -->
+              <div class="chip c1" id="chipDiary">
+                <span class="chip-ic" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 3h9a2 2 0 0 1 2 2v12H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" />
+                    <path d="M7 7h5M7 10.5h4" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span>Diary entry approved</span>
+              </div>
+
+              <div class="chip c2" id="chipReminder">
+                <span class="chip-ic" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="10" cy="11" r="6" />
+                    <path d="M10 8v3.2l2 1.4M7 3l-2 2M13 3l2 2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span>Reminder: Fri 4:00 PM</span>
+              </div>
+
+              <div class="chip c3" id="chipMode">
+                <span class="chip-ic" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H10v14H5.5A2.5 2.5 0 0 0 3 19V5.5Z" />
+                    <path d="M17 5.5A2.5 2.5 0 0 0 14.5 3H10v14h4.5a2.5 2.5 0 0 1 2.5 2V5.5Z" />
+                  </svg>
+                </span>
+                <span id="chipModeText">Study Mode active</span>
+              </div>
+            </div>
+
+            <!-- Interactive Hero Quick-Controls -->
+            <div class="hero-quick" role="group" aria-label="Quick companion preview controls">
+              <button type="button" class="hq-btn on" data-hero-mode="Study">
+                Study Mode
+              </button>
+              <button type="button" class="hq-btn" data-hero-mode="Sleep">
+                Sleep Mode
+              </button>
+              <button type="button" class="hq-btn" id="heroGreetBtn">
+                Say Hello
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="bg2" id="why">
+      <!-- ORIGINAL FIDALLY ACOUSTIC QUICK-DOCK -->
+      <div class="pulse-dock" aria-label="Explore FIDALLY capabilities">
+        <div class="wrap pulse-dock-inner">
+          <div class="dock-wave" aria-hidden="true">
+            <b></b><b></b><b></b><b></b><b></b>
+          </div>
+          <div class="dock-links">
+            <a href="#how">Voice-to-Action</a>
+            <a href="#features">Digital Diary</a>
+            <a href="#hardware">Raspberry Pi 5</a>
+            <a href="#wellness">Modes &amp; Wellness</a>
+            <a href="#app">Flutter App</a>
+            <a href="#privacy">Local Privacy</a>
+          </div>
+          <a href="#team" class="zentra-tag" aria-label="Built by ZENTRA">
+            <span>By</span>
+            <img
+              class="zt-logo"
+              src="./images/zentra-logo.png"
+              alt="ZENTRA"
+            />
+          </a>
+        </div>
+      </div>
+
+      <!-- WHY / THE PROBLEM -->
+      <section class="sec-light" id="why">
         <div class="wrap rv">
-          <h2>
-            Loneliness is not about being alone. It is about having no one to
-            tell.
-          </h2>
-          <p class="lead">
-            Many people have nobody they can comfortably share their days,
-            thoughts and stories with. FIDALLY gives them a patient, private
-            place to do exactly that.
-          </p>
+          <div class="sec-head">
+            <span class="eyebrow">The Challenge</span>
+            <h2>
+              Loneliness is not about being alone. It is about having no one to
+              tell.
+            </h2>
+            <p class="lead">
+              Many people go through their days with nobody they can comfortably
+              share their thoughts, routines, and stories with. FIDALLY offers a
+              patient, private voice companion built for everyday presence.
+            </p>
+          </div>
+
           <div class="stats">
-            <div class="stat">
-              <strong data-n="1" data-pre="1 in " data-suf="">1 in 6</strong
-              ><span>People worldwide experience loneliness (WHO, 2025)</span>
-            </div>
-            <div class="stat">
-              <strong data-n="21" data-suf="%">21%</strong
-              ><span>of Adolescents aged 13–17 report feeling lonely</span>
-            </div>
-            <div class="stat">
-              <strong data-n="5" data-suf="">5</strong
-              ><span
-                >Groups we design for: people living alone, abroad, students,
-                older adults, and anyone with limited support</span
-              >
-            </div>
+            <article class="stat">
+              <div class="stat-top">
+                <strong data-n="6" data-pre="1 in " data-suf="">1 in 6</strong>
+                <span class="stat-tag">WHO · 2025</span>
+              </div>
+              <p>
+                People worldwide experience loneliness, which affects daily
+                well-being across every age group.
+              </p>
+            </article>
+
+            <article class="stat">
+              <div class="stat-top">
+                <strong data-n="21" data-suf="%">21%</strong>
+                <span class="stat-tag">YOUTH</span>
+              </div>
+              <p>
+                Adolescents aged 13–17 report feeling lonely even while surrounded
+                by screens and notifications.
+              </p>
+            </article>
+
+            <article class="stat">
+              <div class="stat-top">
+                <strong data-n="5" data-suf="">5</strong>
+                <span class="stat-tag">CORE GROUPS</span>
+              </div>
+              <p>
+                Designed for people living alone or abroad, university students,
+                older adults, and anyone with limited support.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
-      <section id="how">
+      <!-- INTERACTIVE CONVERSATION-TO-ACTION DEMO -->
+      <section class="sec-tint" id="how">
         <div class="wrap rv">
-          <h2>One conversation. Several useful results.</h2>
-          <p class="lead">
-            Tell FIDALLY about your day. It helps turn what you share into a
-            written diary summary and sets reminders when you ask—saving only
-            after your confirmation.
-          </p>
-          <div class="demo">
-            <div class="pane">
-              <h3>Conversation with FIDALLY</h3>
-              <div id="chat"></div>
-            </div>
-            <div class="pane">
-              <h3>What gets saved in your app</h3>
-              <div class="out" id="out">
-                <div class="empty">Waiting for your confirmation…</div>
-              </div>
-            </div>
+          <div class="sec-head">
+            <span class="eyebrow">Conversation to Action</span>
+            <h2>One conversation. Approved actions in your app.</h2>
+            <p class="lead">
+              Talk to FIDALLY about your day or upcoming tasks. Nothing is saved
+              until you confirm. Try clicking a prompt below—or type your own—to
+              approve or decline items live.
+            </p>
           </div>
-          <button class="btn g replay" id="replay">Replay the demo</button>
-        </div>
-      </section>
 
-      <section class="bg2" id="features">
-        <div class="wrap rv">
-          <h2>Everything a good companion should do.</h2>
-          <div class="feat">
-            <div class="f">
-              <div class="ic">🎙️</div>
-              <h3>AI replying</h3>
-              <p>
-                Listens and answers naturally whenever you talk, so
-                communication feels easy and interactive.
-              </p>
-            </div>
-            <div class="f">
-              <div class="ic">📓</div>
-              <h3>Digital diary</h3>
-              <p>
-                Turns what you share into a written summary that is dated,
-                editable and deletable in the app with your approval.
-              </p>
-            </div>
-            <div class="f">
-              <div class="ic">⏰</div>
-              <h3>Smart reminders</h3>
-              <p>
-                Tell FIDALLY what to remind you about by voice, and alerts fire
-                on time and appear in the app.
-              </p>
-            </div>
-            <div class="f">
-              <div class="ic">🌙</div>
-              <h3>Different modes</h3>
-              <p>
-                Switch between Study Mode and Sleep Mode via voice or the app to
-                suit what you are doing.
-              </p>
-            </div>
-            <div class="f">
-              <div class="ic">🎵</div>
-              <h3>Music player</h3>
-              <p>
-                Choose from 10 selectable tracks on the device with play, pause
-                and stop controls.
-              </p>
-            </div>
-            <div class="f">
-              <div class="ic">🔗</div>
-              <h3>Device &amp; app pairing</h3>
-              <p>
-                Pair the companion device with the mobile app so approved diary
-                entries and reminders sync smoothly.
-              </p>
-            </div>
-            <div class="f">
-              <div class="ic">📱</div>
-              <h3>Companion app</h3>
-              <p>
-                One place to view, edit and delete diary entries, manage
-                reminders, switch modes and adjust basic settings.
-              </p>
-            </div>
-            <div class="f">
-              <div class="ic">🔒</div>
-              <h3>Private by design</h3>
-              <p>
-                Keeps personal data on-device by default with user-controlled
-                sharing, consent and auto-deletion options.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="modes">
-        <div class="wrap rv">
-          <h2>Switch modes. Press play.</h2>
-          <p class="lead">
-            Pick a mode that fits what you are doing, then choose a track. Try
-            both below.
-          </p>
-          <div class="demo">
-            <div class="pane">
-              <h3>Choose a mode</h3>
-              <div class="tabs">
-                <button class="tab on" data-m="Study">📚 Study Mode</button
-                ><button class="tab" data-m="Sleep">🌙 Sleep Mode</button>
-              </div>
-              <div class="mode-out">
-                <h4 id="mt"></h4>
-                <p id="md"></p>
-              </div>
-            </div>
-            <div class="pane">
-              <h3>Music player: 10 tracks</h3>
-              <div class="now">
-                <div class="eq" id="eq" aria-hidden="true">
-                  <b></b><b></b><b></b><b></b>
+          <div class="demo-studio">
+            <!-- Left: Live Chat -->
+            <div class="pane chat-pane">
+              <div class="pane-head">
+                <div class="pane-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <h3>Conversation with FIDALLY</h3>
                 </div>
-                <div>
-                  <strong id="np">Choose a track</strong><br /><small
-                    id="ns"
-                    style="color: var(--mut)"
-                    >Tap a track to play</small
-                  >
+                <div class="pane-actions">
+                  <button type="button" class="mini-btn" id="replay">
+                    Replay Guided Demo
+                  </button>
+                  <button type="button" class="mini-btn" id="clearChat">
+                    Clear
+                  </button>
                 </div>
-                <button class="btn p" id="pp" aria-label="Play or pause">
-                  ▶
+              </div>
+
+              <div class="chat-feed" id="chat" aria-live="polite"></div>
+
+              <div class="prompt-bar" aria-label="Try sample prompts">
+                <button
+                  type="button"
+                  class="prompt-chip"
+                  data-prompt="I had a long study session today, and please remind me about my dentist on Friday at 4 PM."
+                >
+                  Study + Dentist reminder
+                </button>
+                <button
+                  type="button"
+                  class="prompt-chip"
+                  data-prompt="Remind me to submit the team sprint report tomorrow at 9 AM."
+                >
+                  Sprint report reminder
+                </button>
+                <button
+                  type="button"
+                  class="prompt-chip"
+                  data-prompt="I took a quiet evening walk by the lake and felt much calmer after a busy week."
+                >
+                  Evening walk diary
+                </button>
+                <button
+                  type="button"
+                  class="prompt-chip"
+                  data-prompt="I'm ready to rest. Switch to Sleep Mode."
+                >
+                  Switch to Sleep Mode
                 </button>
               </div>
+
+              <form class="chat-composer" id="chatForm">
+                <input
+                  type="text"
+                  id="chatInput"
+                  placeholder="Tell FIDALLY about your day or ask for a reminder…"
+                  autocomplete="off"
+                  aria-label="Message to FIDALLY"
+                />
+                <button type="submit" class="btn p send-btn" aria-label="Send message">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 2 9 11" />
+                    <path d="M18 2 12 18 9 11 2 8 18 2Z" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            <!-- Right: Synced App Preview -->
+            <div class="pane sync-pane">
+              <div class="pane-head">
+                <div class="pane-title">
+                  <h3>Approved in Your App</h3>
+                </div>
+                <div class="filter-pills" id="outFilter" role="tablist" aria-label="Filter saved items">
+                  <button type="button" class="fp on" data-filter="all" role="tab" aria-selected="true">
+                    All <span class="cnt" id="cntAll">0</span>
+                  </button>
+                  <button type="button" class="fp" data-filter="diary" role="tab" aria-selected="false">
+                    Diary <span class="cnt" id="cntDiary">0</span>
+                  </button>
+                  <button type="button" class="fp" data-filter="reminder" role="tab" aria-selected="false">
+                    Reminders <span class="cnt" id="cntRem">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="out" id="out" aria-live="polite">
+                <div class="empty">
+                  Waiting for your confirmation… Approve a suggestion from
+                  FIDALLY to see it appear here.
+                </div>
+              </div>
+
+              <div class="sync-foot">
+                <span class="sync-badge">Local-first · Editable &amp; deletable at any time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE FEATURES -->
+      <section class="sec-light" id="features">
+        <div class="wrap rv">
+          <div class="sec-head">
+            <span class="eyebrow">Capabilities</span>
+            <h2>Everything a faithful companion should do.</h2>
+            <p class="lead">
+              Thoughtfully designed around conversation, daily organization,
+              calm ambience, and uncompromising respect for your privacy.
+            </p>
+          </div>
+
+          <div class="feat bento">
+            <article class="f bento-wide shimmer-card">
+              <div class="bento-top">
+                <div class="ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="22" />
+                  </svg>
+                </div>
+                <span class="bento-badge">CORE ENGINE</span>
+              </div>
+              <h3>Natural AI voice</h3>
+              <p>
+                Listens attentively and responds naturally whenever you speak,
+                making everyday check-ins effortless and human-paced.
+              </p>
+              <div class="bento-viz voice-viz" aria-hidden="true">
+                <span class="viz-pill"><i class="live-dot"></i>Listening · Hands-Free</span>
+                <div class="viz-bars">
+                  <b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+                </div>
+              </div>
+            </article>
+
+            <article class="f bento-wide shimmer-card">
+              <div class="bento-top">
+                <div class="ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </div>
+                <span class="bento-badge">LOCAL-FIRST</span>
+              </div>
+              <h3>Private by design</h3>
+              <p>
+                Local-first on-device storage separated from developer settings,
+                with explicit approval before saving and automatic deletion after
+                2–3 months.
+              </p>
+              <div class="bento-viz priv-viz" aria-hidden="true">
+                <span class="viz-pill">On-Device Encrypted</span>
+                <span class="viz-pill">Consent-Gated Sync</span>
+                <span class="viz-pill">Auto-Purge 60–90d</span>
+              </div>
+            </article>
+
+            <article class="f bento-mid shimmer-card">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                  <line x1="9" y1="7" x2="16" y2="7" />
+                  <line x1="9" y1="11" x2="14" y2="11" />
+                </svg>
+              </div>
+              <h3>Digital diary</h3>
+              <p>
+                Turns spoken reflections into organized, dated diary summaries
+                that you approve, edit, or delete in the app.
+              </p>
+              <div class="bento-mini-tag" aria-hidden="true">Today · Approved Summary ✓</div>
+            </article>
+
+            <article class="f bento-mid shimmer-card">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="13" r="8" />
+                  <path d="M12 9v4l2.5 1.5" />
+                  <path d="M5 3 2 6M22 6l-3-3" />
+                </svg>
+              </div>
+              <h3>Smart reminders</h3>
+              <p>
+                Set tasks, appointments, and deadlines hands-free by voice; alerts
+                trigger on time and sync straight to your schedule.
+              </p>
+              <div class="bento-mini-tag" aria-hidden="true">Fri 4:00 PM · Due Alert</div>
+            </article>
+
+            <article class="f bento-mid shimmer-card">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  <path d="M12 8v5M9.5 10.5h5" />
+                </svg>
+              </div>
+              <h3>Daily wellness</h3>
+              <p>
+                Keep daily check-in streaks, ask FIDALLY for uplifting quotes,
+                log 8 moods with Weekly Mood Flow, and unwind with calm routines.
+              </p>
+              <div class="bento-mini-tag" aria-hidden="true">5-Day Streak · Weekly Mood Flow</div>
+            </article>
+
+            <article class="f bento-mid shimmer-card">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              </div>
+              <h3>Study &amp; Sleep modes</h3>
+              <p>
+                Switch between focused Study Mode and dimmed, soothing Sleep Mode
+                by voice or through the mobile app.
+              </p>
+            </article>
+
+            <article class="f bento-mid shimmer-card">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+              </div>
+              <h3>Device &amp; app pairing</h3>
+              <p>
+                Link your companion device via unique ID or barcode so approved
+                diaries, reminders, and settings stay in sync.
+              </p>
+            </article>
+
+            <article class="f bento-mid shimmer-card">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+              </div>
+              <h3>Flutter mobile app</h3>
+              <p>
+                One calm hub to review diary history, manage reminders, track
+                daily wellness, switch modes, and inspect device health.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HARDWARE ARCHITECTURE OVERVIEW -->
+      <section class="sec-dark" id="hardware">
+        <div class="wrap rv">
+          <div class="sec-head">
+            <span class="eyebrow">Hardware Architecture</span>
+            <h2>Built to sit on your desk—not hide inside another tab.</h2>
+            <p class="lead">
+              Explore the physical components powering FIDALLY. Select any
+              component on the blueprint or list to inspect its role.
+            </p>
+          </div>
+
+          <div class="hw-grid">
+            <!-- Interactive Blueprint Diagram -->
+            <div class="hw-diagram" aria-label="FIDALLY hardware component map">
+              <img
+                class="hw-robot-img"
+                src="./images/fidally-robot.jpg"
+                alt="FIDALLY companion hardware architecture diagram"
+              />
+
+              <!-- Interactive hotspot buttons aligned to actual robot hardware -->
+              <button
+                type="button"
+                class="hw-pin on"
+                data-hw="mic"
+                style="top: 36%; left: 32%"
+                aria-label="Inspect Far-Field Microphone"
+              >
+                <span>1</span>
+              </button>
+              <button
+                type="button"
+                class="hw-pin"
+                data-hw="pi"
+                style="top: 58%; left: 60%"
+                aria-label="Inspect Raspberry Pi 5 Core"
+              >
+                <span>2</span>
+              </button>
+              <button
+                type="button"
+                class="hw-pin"
+                data-hw="speaker"
+                style="top: 64%; left: 49%"
+                aria-label="Inspect Speaker and Amplifier"
+              >
+                <span>3</span>
+              </button>
+              <button
+                type="button"
+                class="hw-pin"
+                data-hw="display"
+                style="top: 37%; left: 49%"
+                aria-label="Inspect Front Status Display"
+              >
+                <span>4</span>
+              </button>
+              <button
+                type="button"
+                class="hw-pin"
+                data-hw="storage"
+                style="top: 79%; left: 48%"
+                aria-label="Inspect Encrypted microSD Storage"
+              >
+                <span>5</span>
+              </button>
+              <button
+                type="button"
+                class="hw-pin"
+                data-hw="wifi"
+                style="top: 36%; left: 69%"
+                aria-label="Inspect Built-in Wi-Fi Sync"
+              >
+                <span>6</span>
+              </button>
+            </div>
+
+            <!-- Hardware Details Panel -->
+            <div class="hw-panel">
+              <div class="hw-spotlight" id="hwSpotlight">
+                <span class="hw-badge" id="hwBadge">01 · AUDIO INPUT</span>
+                <h3 id="hwTitle">Far-Field Microphone Array</h3>
+                <p id="hwDesc">
+                  Captures natural voice conversations clearly from across your
+                  desk or bedside without needing to unlock a phone or touch a
+                  screen.
+                </p>
+                <div class="hw-meta" id="hwMeta">
+                  <span>Hands-free capture</span>
+                  <span>Clear room-range pickup</span>
+                </div>
+              </div>
+
+              <div class="hw-list" role="tablist" aria-label="Hardware components">
+                <button type="button" class="hw-item on" data-hw="mic" role="tab" aria-selected="true">
+                  <span class="hw-num">01</span>
+                  <div>
+                    <strong>Microphone Array</strong>
+                    <small>Natural voice capture</small>
+                  </div>
+                </button>
+                <button type="button" class="hw-item" data-hw="pi" role="tab" aria-selected="false">
+                  <span class="hw-num">02</span>
+                  <div>
+                    <strong>Raspberry Pi 5 Core</strong>
+                    <small>On-device Python runtime</small>
+                  </div>
+                </button>
+                <button type="button" class="hw-item" data-hw="speaker" role="tab" aria-selected="false">
+                  <span class="hw-num">03</span>
+                  <div>
+                    <strong>Speaker &amp; Amplifier</strong>
+                    <small>Voice replies &amp; ambient tracks</small>
+                  </div>
+                </button>
+                <button type="button" class="hw-item" data-hw="display" role="tab" aria-selected="false">
+                  <span class="hw-num">04</span>
+                  <div>
+                    <strong>Front Status Display</strong>
+                    <small>Mode, time &amp; reminder glances</small>
+                  </div>
+                </button>
+                <button type="button" class="hw-item" data-hw="storage" role="tab" aria-selected="false">
+                  <span class="hw-num">05</span>
+                  <div>
+                    <strong>Encrypted microSD</strong>
+                    <small>Local-first personal storage</small>
+                  </div>
+                </button>
+                <button type="button" class="hw-item" data-hw="wifi" role="tab" aria-selected="false">
+                  <span class="hw-num">06</span>
+                  <div>
+                    <strong>Built-in Wi-Fi Sync</strong>
+                    <small>Pairs with the Flutter app</small>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Original FIDALLY Companion Heartbeat Strip -->
+          <div class="heartbeat-bar" aria-label="Live companion state overview">
+            <div class="hb-head">
+              <span class="hb-orb" aria-hidden="true"></span>
+              <div>
+                <strong>Companion Heartbeat</strong>
+                <small>Syncs live with your mode &amp; privacy settings</small>
+              </div>
+            </div>
+            <div class="hb-pills">
+              <div class="hb-pill">
+                <span>Voice</span>
+                <strong id="telVoice">Ready</strong>
+              </div>
+              <div class="hb-pill">
+                <span>Mode</span>
+                <strong id="telMode">Study Mode</strong>
+              </div>
+              <div class="hb-pill">
+                <span>Vault</span>
+                <strong id="telStorage">Local Encrypted</strong>
+              </div>
+              <div class="hb-pill">
+                <span>Sync</span>
+                <strong id="telSync">Consent-Gated</strong>
+              </div>
+              <div class="hb-pill">
+                <span>Retention</span>
+                <strong id="telRet">60 Days</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODES & WELLNESS STUDIO -->
+      <section class="sec-wellness" id="wellness">
+        <div class="wrap rv">
+          <div class="sec-head">
+            <span class="eyebrow">Modes &amp; Wellness</span>
+            <h2>Switch modes. Care for your daily wellness.</h2>
+            <p class="lead">
+              Adapt FIDALLY to Study or Sleep mode, try a guided breathing
+              reset, and listen to calming offline ambient soundscapes right in
+              your browser.
+            </p>
+          </div>
+
+          <div class="demo">
+            <!-- Mode & Breathing Controller -->
+            <div class="pane mode-pane">
+              <h3>Companion Mode &amp; Calm Breathing</h3>
+              <div class="tabs" role="tablist" aria-label="Companion modes">
+                <button
+                  type="button"
+                  class="tab on"
+                  data-m="Study"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H10v14H5.5A2.5 2.5 0 0 0 3 19V5.5Z" />
+                    <path d="M17 5.5A2.5 2.5 0 0 0 14.5 3H10v14h4.5a2.5 2.5 0 0 1 2.5 2V5.5Z" />
+                  </svg>
+                  <span>Study Mode</span>
+                </button>
+                <button
+                  type="button"
+                  class="tab"
+                  data-m="Sleep"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M10.5 3a5.5 5.5 0 0 0 6.5 6.5A7 7 0 1 1 10.5 3Z" />
+                  </svg>
+                  <span>Sleep Mode</span>
+                </button>
+              </div>
+
+              <div class="mode-out">
+                <div class="mode-head">
+                  <h4 id="mt">Study Mode</h4>
+                  <span class="mode-pill" id="modeBadge">FOCUS PROFILE</span>
+                </div>
+                <p id="md"></p>
+
+                <dl class="mode-specs" id="modeSpecs"></dl>
+
+                <div class="breathe-bar">
+                  <div class="breathe-left">
+                    <span class="breathe-orb" id="breatheOrb" aria-hidden="true"></span>
+                    <div>
+                      <strong id="breathePhase">4-4-4 Calm Breathing</strong>
+                      <small id="breatheHint">Guided wellness pause whenever you feel overwhelmed</small>
+                    </div>
+                  </div>
+                  <button type="button" class="mini-btn accent" id="breatheToggle">
+                    Start reset
+                  </button>
+                </div>
+
+                <div class="mode-suggest">
+                  <span id="modeSuggestLabel">Suggested wellness audio: Focus Flow</span>
+                  <button type="button" class="mini-btn" id="playSuggested">
+                    Play soundscape
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wellness Ambient Soundscapes (Web Audio) -->
+            <div class="pane music-pane">
+              <div class="pane-head">
+                <h3>Wellness Soundscapes · 10 Tracks</h3>
+                <span class="audio-tag" id="audioStatus">Web Audio Ready</span>
+              </div>
+
+              <div class="mood-filters" id="moodFilters" role="tablist" aria-label="Filter tracks by mood">
+                <button type="button" class="mf on" data-mood="All" role="tab" aria-selected="true">All</button>
+                <button type="button" class="mf" data-mood="Focus" role="tab" aria-selected="false">Focus</button>
+                <button type="button" class="mf" data-mood="Calm" role="tab" aria-selected="false">Calm</button>
+                <button type="button" class="mf" data-mood="Sleep" role="tab" aria-selected="false">Sleep</button>
+                <button type="button" class="mf" data-mood="Happy" role="tab" aria-selected="false">Happy</button>
+              </div>
+
+              <div class="now">
+                <div class="eq" id="eq" aria-hidden="true">
+                  <b></b><b></b><b></b><b></b><b></b>
+                </div>
+                <div class="now-info">
+                  <strong id="np">Choose a track</strong>
+                  <small id="ns">Tap any track below to hear live ambient audio</small>
+                </div>
+                <span class="now-time" id="nowTime">0:00</span>
+                <div class="now-controls">
+                  <button type="button" class="ctrl-ic" id="prevTrack" aria-label="Previous track">
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M5 4h2v12H5V4Zm3.5 6 7.5 5.5V4.5L8.5 10Z" />
+                    </svg>
+                  </button>
+                  <button type="button" class="btn p play-btn" id="pp" aria-label="Play or pause">
+                    <svg class="ic-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <polygon points="6,4 16,10 6,16" />
+                    </svg>
+                    <svg class="ic-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <rect x="5" y="4" width="3.5" height="12" rx="1" />
+                      <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
+                    </svg>
+                  </button>
+                  <button type="button" class="ctrl-ic" id="nextTrack" aria-label="Next track">
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M13 4h2v12h-2V4ZM4 4.5v11L11.5 10 4 4.5Z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="vol-row">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M3 8h3l4-3.5v11L6 12H3V8Z" />
+                  <path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.8 5.2a6.5 6.5 0 0 1 0 9.6" stroke-linecap="round" />
+                </svg>
+                <input
+                  type="range"
+                  id="volSlider"
+                  min="0"
+                  max="100"
+                  value="55"
+                  aria-label="Wellness soundscape volume"
+                />
+                <span id="volVal">55%</span>
+              </div>
+
               <ol class="tracks" id="tracks"></ol>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- App screenshots from the Figma prototype -->
-      <section class="bg2" id="app">
+      <!-- INTERACTIVE MOBILE APP SHOWCASE -->
+      <section class="sec-light" id="app">
         <div class="wrap rv">
-          <h2>See the app</h2>
-          <p class="lead">
-            The FIDALLY mobile app keeps your diary, reminders, modes, music and
-            device settings in one place. Hover or focus a card to expand.
-          </p>
-          <div class="shots">
-            <figure tabindex="0">
-              <img
-                src="./images/Prototypes/Home.png"
-                alt="App home screen with a Talk to your companion button and today's reminders"
-                loading="lazy"
-              />
-              <figcaption>Home</figcaption>
-            </figure>
-            <figure tabindex="0">
-              <img
-                src="./images/Prototypes/Diary.png"
-                alt="Diary screen listing saved entries with edit and delete buttons"
-                loading="lazy"
-              />
-              <figcaption>Diary</figcaption>
-            </figure>
-            <figure tabindex="0">
-              <img
-                src="./images/Prototypes/Reminders.png"
-                alt="Reminders screen with a description, edit and delete options"
-                loading="lazy"
-              />
-              <figcaption>Reminders</figcaption>
-            </figure>
-            <figure tabindex="0">
-              <img
-                src="./images/Prototypes/Music.png"
-                alt="Music screen with a list of ten tracks"
-                loading="lazy"
-              />
-              <figcaption>Music</figcaption>
-            </figure>
+          <div class="sec-head">
+            <span class="eyebrow">Companion Mobile App</span>
+            <h2>See the Flutter app in action.</h2>
+            <p class="lead">
+              Every approved diary entry, reminder, daily wellness check-in,
+              companion mode, and privacy toggle lives in one clean mobile
+              interface. Select a screen or expand it for a closer look.
+            </p>
+          </div>
+
+          <div class="app-showcase">
+            <!-- Screen selector cards -->
+            <div class="app-tabs" id="appTabs" role="tablist" aria-label="Mobile app screens">
+              <button type="button" class="app-tab on" data-screen="0" role="tab" aria-selected="true">
+                <span class="app-num">01</span>
+                <div class="app-tab-body">
+                  <h3>Home Dashboard</h3>
+                  <p>
+                    Start voice chats, view today’s due reminders, open your
+                    latest diary entry, and confirm companion status at a glance.
+                  </p>
+                </div>
+              </button>
+
+              <button type="button" class="app-tab" data-screen="1" role="tab" aria-selected="false">
+                <span class="app-num">02</span>
+                <div class="app-tab-body">
+                  <h3>Digital Diary</h3>
+                  <p>
+                    Browse chronological diary summaries generated after your
+                    confirmation, tagged with moods and editable at any time.
+                  </p>
+                </div>
+              </button>
+
+              <button type="button" class="app-tab" data-screen="2" role="tab" aria-selected="false">
+                <span class="app-num">03</span>
+                <div class="app-tab-body">
+                  <h3>Smart Reminders</h3>
+                  <p>
+                    Track voice-created tasks and companion check-ins on a clear
+                    schedule timeline with instant rescheduling and completion.
+                  </p>
+                </div>
+              </button>
+
+              <button type="button" class="app-tab" data-screen="3" role="tab" aria-selected="false">
+                <span class="app-num">04</span>
+                <div class="app-tab-body">
+                  <h3>Wellness</h3>
+                  <p>
+                    Track daily check-in streaks, ask FIDALLY for fresh quotes,
+                    log how you feel across 8 moods, and follow your Weekly Mood
+                    Flow chart.
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            <!-- Interactive Smartphone Mockup -->
+            <div class="phone-stage">
+              <div class="phone-frame">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img
+                    id="appPreviewImg"
+                    src="./images/Prototypes/Home.png"
+                    alt="FIDALLY app Home screen showing Talk to FIDALLY, today's reminders, and latest diary entry"
+                  />
+                </div>
+              </div>
+
+              <div class="phone-controls">
+                <button type="button" class="mini-btn" id="appPrev" aria-label="Previous screen">
+                  ← Prev
+                </button>
+                <span class="phone-label" id="appCaption">01 / 04 · Home</span>
+                <button type="button" class="mini-btn" id="appNext" aria-label="Next screen">
+                  Next →
+                </button>
+                <button type="button" class="mini-btn accent" id="appZoom">
+                  Expand
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="privacy">
-        <div class="wrap priv rv">
+      <!-- PRIVACY CONTROLS -->
+      <section class="sec-dark" id="privacy">
+        <div class="wrap rv">
+          <!-- Trust Guarantees Strip -->
+          <div class="guarantees" aria-label="FIDALLY privacy guarantees">
+            <div class="g-card shimmer-card">
+              <strong>100%</strong>
+              <span>Approval-First Saving</span>
+            </div>
+            <div class="g-card shimmer-card">
+              <strong>0</strong>
+              <span>Unapproved Recordings</span>
+            </div>
+            <div class="g-card shimmer-card">
+              <strong>Local</strong>
+              <span>Encrypted On-Device DB</span>
+            </div>
+            <div class="g-card shimmer-card">
+              <strong>60–90d</strong>
+              <span>Auto-Delete Retention</span>
+            </div>
+          </div>
+
+          <div class="priv">
           <div>
+            <span class="eyebrow">Privacy &amp; Control</span>
             <h2>Your diary. Your rules.</h2>
             <p class="lead">
-              Personal records stay on the device with user-controlled app
-              sharing, clear consent, and configurable automatic deletion after
-              two or three months. Try the controls.
+              Personal records stay locally on your companion device by default,
+              with explicit approval before saving, user-controlled app sharing,
+              and configurable automatic deletion after two or three months.
             </p>
             <ul class="ticks">
               <li>
-                Stored locally on the companion device with user data separated
-                from developer settings.
+                Personal records are stored locally on the companion device,
+                strictly separated from developer settings.
               </li>
               <li>
-                Nothing is saved or shared with the app without your approval,
-                and you can edit or delete entries anytime.
+                Nothing is saved or shared with the mobile app without your
+                confirmation, and every record can be edited or deleted at any
+                time.
               </li>
               <li>
-                Configure automatic deletion after 2 or 3 months alongside clear
-                consent and sync controls.
+                Automatic deletion can be configured for 2 or 3 months alongside
+                granular consent and sync controls.
               </li>
             </ul>
+
+            <div class="privacy-summary" id="privacySummary">
+              <span class="ps-dot" aria-hidden="true"></span>
+              <span id="privacySummaryText">
+                Active posture: Local storage on · App sync enabled · Auto-delete after 2 months.
+              </span>
+            </div>
           </div>
+
           <div class="ctrl">
+            <div class="ctrl-head">
+              <h3>Interactive Privacy Deck</h3>
+              <button type="button" class="mini-btn" id="resetPrivacy">
+                Reset defaults
+              </button>
+            </div>
+
             <div class="tg">
-              <span>Local device storage</span
-              ><button
+              <div>
+                <strong>Local device storage</strong>
+                <small>Keep your primary diary database on the companion device</small>
+              </div>
+              <button
+                type="button"
+                data-key="local"
                 aria-pressed="true"
                 aria-label="Local device storage"
               ></button>
             </div>
+
             <div class="tg">
-              <span>Share approved diary with app</span
-              ><button
+              <div>
+                <strong>Share approved diary with app</strong>
+                <small>Sync confirmed summaries over paired Wi-Fi</small>
+              </div>
+              <button
+                type="button"
+                data-key="share"
                 aria-pressed="true"
                 aria-label="Share approved diary with app"
               ></button>
             </div>
+
             <div class="tg">
-              <span>Allow reminder alerts</span
-              ><button
+              <div>
+                <strong>Allow reminder alerts</strong>
+                <small>Trigger timely device &amp; mobile notifications</small>
+              </div>
+              <button
+                type="button"
+                data-key="alerts"
                 aria-pressed="true"
                 aria-label="Allow reminder alerts"
               ></button>
             </div>
+
             <div class="tg">
-              <span>Diary consent enabled</span
-              ><button
+              <div>
+                <strong>Require diary consent</strong>
+                <small>Always ask before writing a new diary entry</small>
+              </div>
+              <button
+                type="button"
+                data-key="consent"
                 aria-pressed="true"
-                aria-label="Diary consent enabled"
+                aria-label="Require diary consent"
               ></button>
             </div>
+
             <div class="ret-box">
-              <label for="ret">Auto-delete local entries after:</label>
+              <div class="ret-top">
+                <label for="ret">Auto-delete local entries after:</label>
+                <output id="retv" for="ret">2 months (60 days)</output>
+              </div>
               <div class="ret-row">
+                <span class="ret-tick">2 mo</span>
                 <input
                   type="range"
                   id="ret"
@@ -547,169 +1178,669 @@
                   step="1"
                   value="2"
                 />
-                <output id="retv" for="ret">2 months</output>
+                <span class="ret-tick">3 mo</span>
               </div>
               <div class="bar"><i id="fill"></i></div>
             </div>
           </div>
+          </div>
         </div>
       </section>
 
-      <section class="bg2">
+      <!-- AUDIENCE & HONEST PROMISE -->
+      <section class="sec-tint" id="audience">
         <div class="wrap rv">
-          <h2>Built for people who need someone to talk to.</h2>
+          <div class="sec-head">
+            <span class="eyebrow">Who It Serves</span>
+            <h2>Built for people who need someone to talk to.</h2>
+          </div>
+
           <div class="users">
-            <span>🏠 People living alone</span
-            ><span>🌍 People living abroad</span
-            ><span>🎓 University students</span><span>👵 Older adults</span
-            ><span>🤝 Anyone with limited support</span>
+            <div class="user-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+              <span>People living alone</span>
+            </div>
+            <div class="user-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+              </svg>
+              <span>People living abroad</span>
+            </div>
+            <div class="user-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              <span>University students</span>
+            </div>
+            <div class="user-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+              <span>Older adults</span>
+            </div>
+            <div class="user-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Anyone with limited support</span>
+            </div>
           </div>
+
           <div class="note">
-            <strong>An honest promise.</strong> Voice AI, reminders and media
-            playback already exist in other products. FIDALLY’s value is
-            bringing natural conversation, diary summaries, reminders, Study and
-            Sleep modes, 10-track music playback and private data control
-            together in one connected system. It is designed to complement human
-            relationships and professional mental health support, never replace
-            them.
+            <div class="note-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+            </div>
+            <div>
+              <strong>An honest promise.</strong> Voice AI, reminders, and
+              wellness apps already exist separately. FIDALLY’s value is
+              unifying natural voice conversation, approval-based diary
+              summaries, reminders, Study and Sleep modes, daily wellness tools,
+              and local-first privacy into one dedicated physical companion. It
+              is designed to complement human relationships and professional
+              mental health support—never replace them.
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="roadmap">
+      <!-- ROADMAP -->
+      <section class="sec-light" id="roadmap">
         <div class="wrap rv">
-          <h2>Six months from idea to working prototype.</h2>
-          <p class="lead">
-            A team of five is building FIDALLY in phases, from design to
-            demonstration. Select or press Enter on any phase to inspect
-            deliverables.
-          </p>
-          <div class="tl">
-            <div class="st active" data-m="1" tabindex="0" role="button">
-              <h3>Design</h3>
-              <p>Requirements and system design</p>
+          <div class="sec-head">
+            <span class="eyebrow">Development Roadmap</span>
+            <h2>Six months from idea to working prototype.</h2>
+            <p class="lead">
+              Team Zentra is building FIDALLY across six structured agile
+              phases. Select any phase to inspect its goals and deliverables.
+            </p>
+          </div>
+
+          <div class="tl-wrap">
+            <div class="tl-track" aria-hidden="true">
+              <div class="tl-fill" id="tlFill"></div>
             </div>
-            <div class="st" data-m="2" tabindex="0" role="button">
-              <h3>Hardware</h3>
-              <p>Board, microphone, speaker, display</p>
-            </div>
-            <div class="st" data-m="3" tabindex="0" role="button">
-              <h3>AI</h3>
-              <p>Voice conversation and diary summary</p>
-            </div>
-            <div class="st" data-m="4" tabindex="0" role="button">
-              <h3>Mobile app</h3>
-              <p>Diary, reminders, modes, music</p>
-            </div>
-            <div class="st" data-m="5" tabindex="0" role="button">
-              <h3>Integration</h3>
-              <p>Device and app work as one</p>
-            </div>
-            <div class="st" data-m="6" tabindex="0" role="button">
-              <h3>Test and demo</h3>
-              <p>Usability, fixes, documentation</p>
+            <div class="tl" role="tablist" aria-label="Project roadmap phases">
+              <button type="button" class="st active" data-m="1" role="tab" aria-selected="true">
+                <span class="st-num">1</span>
+                <h3>Design</h3>
+                <p>Requirements &amp; architecture</p>
+              </button>
+              <button type="button" class="st" data-m="2" role="tab" aria-selected="false">
+                <span class="st-num">2</span>
+                <h3>Hardware</h3>
+                <p>Pi 5, audio &amp; display</p>
+              </button>
+              <button type="button" class="st" data-m="3" role="tab" aria-selected="false">
+                <span class="st-num">3</span>
+                <h3>AI &amp; Voice</h3>
+                <p>Conversation &amp; diary</p>
+              </button>
+              <button type="button" class="st" data-m="4" role="tab" aria-selected="false">
+                <span class="st-num">4</span>
+                <h3>Mobile App</h3>
+                <p>Flutter companion hub</p>
+              </button>
+              <button type="button" class="st" data-m="5" role="tab" aria-selected="false">
+                <span class="st-num">5</span>
+                <h3>Integration</h3>
+                <p>Unified device sync</p>
+              </button>
+              <button type="button" class="st" data-m="6" role="tab" aria-selected="false">
+                <span class="st-num">6</span>
+                <h3>Test &amp; Demo</h3>
+                <p>QA &amp; final showcase</p>
+              </button>
             </div>
           </div>
+
           <div class="mode-out rm-detail" id="rm-detail">
-            <h4 id="rm-title">Phase 1 · Design</h4>
+            <div class="rm-top">
+              <span class="hw-badge" id="rm-month">MONTH 1</span>
+              <h4 id="rm-title">Phase 1 · Design</h4>
+            </div>
             <p id="rm-desc">
               Requirements analysis, user workflows, and connected architecture
               for FIDALLY and its companion app.
             </p>
+            <div class="rm-tags" id="rm-tags"></div>
           </div>
         </div>
       </section>
 
-      <!-- Team section -->
-      <section class="bg2" id="team">
-        <div class="wrap rv">
-          <h2>Meet the team</h2>
-          <p class="lead">
-            Team CS-16 is a group of five students building FIDALLY.
-          </p>
+      <!-- TEAM ZENTRA -->
+      <section class="sec-tint" id="team">
+        <!-- ZENTRA Aperture Iris Reveal Overlay -->
+        <div class="aperture-stage" id="teamAperture" aria-hidden="true">
+          <div class="aperture-flash"></div>
+          <div class="aperture-ring"></div>
+          <img
+            class="aperture-blade"
+            src="./images/zentra-aperture.png"
+            alt=""
+          />
+        </div>
+
+        <div class="wrap team-iris" id="teamIris">
+          <div class="sec-head team-head">
+            <div>
+              <span class="eyebrow">Built by Zentra</span>
+              <h2>Meet Team Zentra.</h2>
+              <p class="lead">
+                Five undergraduate engineers behind FIDALLY—uniting hardware,
+                voice AI, mobile software, backend systems, and privacy QA.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="zentra-emblem"
+              id="replayAperture"
+              aria-label="Zentra Technologies — click to replay aperture reveal"
+              title="Click to replay ZENTRA aperture reveal"
+            >
+              <img
+                class="ze-logo"
+                src="./images/zentra-tech.png"
+                alt="Zentra Technologies logo"
+              />
+            </button>
+          </div>
+
           <div class="team">
-            <div class="member">
-              <span class="role">Hardware &amp; IoT</span>
-              <h3>Danuja Perera</h3>
-              <p>Hardware and device integration</p>
+            <article class="member">
+              <div class="member-photo">
+                <img
+                  src="./images/team/Danuja.jpg"
+                  alt="Danuja Perera — Hardware and IoT"
+                  width="540"
+                  height="720"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div class="member-body">
+                <span class="role">Hardware &amp; IoT</span>
+                <h3>Danuja Perera</h3>
+                <p>Hardware architecture and physical device integration</p>
+              </div>
+            </article>
+
+            <article class="member">
+              <div class="member-photo">
+                <img
+                  src="./images/team/Michelle.jpg"
+                  alt="Michelle Peiris — AI and Voice"
+                  width="540"
+                  height="720"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div class="member-body">
+                <span class="role">AI &amp; Voice</span>
+                <h3>Michelle Peiris</h3>
+                <p>Conversational AI, speech pipeline, and summarization</p>
+              </div>
+            </article>
+
+            <article class="member member-lead-card">
+              <div class="member-photo">
+                <img
+                  src="./images/team/Chamindu.jpg"
+                  alt="Chamindu Sewmika — Team Lead and Mobile App"
+                  width="540"
+                  height="720"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div class="member-body">
+                <div class="lead-badges">
+                  <span class="role role-lead">Team Lead</span>
+                  <span class="role">Mobile App</span>
+                </div>
+                <h3>Chamindu Sewmika</h3>
+                <p>Team leadership and cross-platform Flutter companion application</p>
+              </div>
+            </article>
+
+            <article class="member">
+              <div class="member-photo">
+                <img
+                  src="./images/team/Thinal.jpg"
+                  alt="Thinal Sandiru — Backend and Data"
+                  width="540"
+                  height="720"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div class="member-body">
+                <span class="role">Backend &amp; Data</span>
+                <h3>Thinal Sandiru</h3>
+                <p>Backend services, sync APIs, and data management</p>
+              </div>
+            </article>
+
+            <article class="member">
+              <div class="member-photo">
+                <img
+                  src="./images/team/Thisumi.jpg"
+                  alt="Thisumi Kapuge — Privacy and QA"
+                  width="540"
+                  height="720"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div class="member-body">
+                <span class="role">Privacy &amp; QA</span>
+                <h3>Thisumi Kapuge</h3>
+                <p>Privacy controls, quality assurance, and documentation</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="sec-light" id="faq">
+        <div class="wrap rv">
+          <div class="sec-head">
+            <span class="eyebrow">Questions &amp; Answers</span>
+            <h2>Frequently asked questions.</h2>
+            <p class="lead">
+              Clear answers on how FIDALLY handles your voice, your data, and
+              everyday usage.
+            </p>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="true" aria-controls="faq-a1">
+                <span>How is FIDALLY different from a smart speaker or chatbot app?</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-a open" id="faq-a1">
+                <p>
+                  FIDALLY combines a dedicated physical companion with a focused
+                  conversation-to-action workflow. Instead of acting as a generic
+                  search speaker or an isolated chat window, it listens
+                  naturally, asks before saving anything into your digital diary
+                  or reminders, adapts to Study and Sleep modes, and keeps your
+                  personal records local-first.
+                </p>
+              </div>
             </div>
-            <div class="member">
-              <span class="role">AI &amp; Voice</span>
-              <h3>Michelle Peiris</h3>
-              <p>AI and voice</p>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a2">
+                <span>Does FIDALLY save everything I say automatically?</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-a" id="faq-a2">
+                <p>
+                  No. FIDALLY follows a strict consent-first design. Whenever it
+                  prepares a diary summary or reminder from your conversation,
+                  it explicitly asks for your confirmation first. You can also
+                  edit or delete any saved entry at any time in the mobile app.
+                </p>
+              </div>
             </div>
-            <div class="member">
-              <span class="role">Mobile App</span>
-              <h3>Chamindu Sewmika</h3>
-              <p>Mobile application</p>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a3">
+                <span>Where are my diary entries and personal data stored?</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-a" id="faq-a3">
+                <p>
+                  Your diary entries and preferences are stored locally on the
+                  companion device’s encrypted storage by default, separated
+                  from developer settings. Sharing approved entries with the
+                  mobile app is controlled by you, and you can enable automatic
+                  deletion after 2 or 3 months.
+                </p>
+              </div>
             </div>
-            <div class="member">
-              <span class="role">Backend &amp; Data</span>
-              <h3>Thinal Sandiru</h3>
-              <p>Backend and data</p>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a4">
+                <span>What does the Wellness feature include, and does calm audio work offline?</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-a" id="faq-a4">
+                <p>
+                  FIDALLY’s Wellness hub combines daily check-in streaks,
+                  on-demand quotes from FIDALLY, an 8-mood check-in tracker with
+                  a Weekly Mood Flow graph, calm breathing guidance, Study and
+                  Sleep mode routines, and 10 offline ambient soundscapes—no
+                  streaming subscription required.
+                </p>
+              </div>
             </div>
-            <div class="member">
-              <span class="role">Privacy &amp; QA</span>
-              <h3>Thisumi Kapuge</h3>
-              <p>Privacy, quality assurance and documentation</p>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a5">
+                <span>Is FIDALLY intended to replace therapy or human friendships?</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-a" id="faq-a5">
+                <p>
+                  Never. FIDALLY is built as a supportive everyday companion to
+                  help you reflect, stay organized, and feel heard between human
+                  interactions. It complements—and does not replace—human
+                  relationships or professional mental health care.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="final" id="join">
+      <!-- WAITLIST CTA -->
+      <section class="sec-dark final" id="join">
         <div class="wrap rv">
-          <h2>Meet your faithful ally.</h2>
-          <p class="lead">
-            Leave your email and we will tell you when FIDALLY is ready to try.
-          </p>
-          <form class="form" id="form">
-            <input
-              type="email"
-              id="email"
-              placeholder="you@example.com"
-              required
-              aria-label="Email address"
-            /><button class="btn p" type="submit">Join the waitlist</button>
-          </form>
-          <p id="msg" role="status"></p>
-          
+          <div class="cta-card">
+            <span class="eyebrow">Early Access</span>
+            <h2>Meet your faithful ally.</h2>
+            <p class="lead">
+              Leave your email and we will notify you as soon as the FIDALLY
+              prototype is ready to try.
+            </p>
+            <form class="form" id="form" novalidate>
+              <input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+                aria-label="Email address"
+              />
+              <button class="btn p btn-lg" type="submit" id="submitBtn">
+                Join the Waitlist
+              </button>
+            </form>
+            <p id="msg" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </section>
     </main>
 
+    <!-- FOOTER -->
     <footer>
-      <div class="wrap">
-        <div class="brand">
+      <div class="wrap footer-main">
+        <div class="footer-brand">
           <img
-            src="./images/Footer Image.png"
+            src="./images/Wording.png"
             id="footer_logo"
-            alt="FIDALLY logo"
+            alt="FIDALLY"
           />
+          <a href="#team" class="footer-status" aria-label="Built by ZENTRA">
+            <span>By</span>
+            <img
+              class="ft-zt-logo"
+              src="./images/zentra-logo.png"
+              alt="ZENTRA"
+            />
+          </a>
         </div>
-        <div>
-          <p>
-            <a href="mailto:fidallycompanion@gmail.com">CONTACT US</a>
-          </p>
-          <!-- <p>
-            <a href="https://github.com/YOUR-TEAM/YOUR-REPO" rel="noopener"
-              >GitHub</a
-            >
-            ·
-            <a href="https://www.linkedin.com/company/YOUR-PAGE" rel="noopener"
-              >LinkedIn</a
-            >
-            ·
-            <a href="https://www.instagram.com/YOUR-ACCOUNT" rel="noopener"
-              >Instagram</a
-            >
-          </p> -->
-          <p>Agile Team Project · Team CS-16</p>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#how">Demo</a>
+          <a href="#features">Features</a>
+          <a href="#hardware">Hardware</a>
+          <a href="#wellness">Wellness</a>
+          <a href="#app">App</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#team">Team</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="footer-actions">
+          <a
+            href="https://www.instagram.com/myfidally/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-pill"
+            aria-label="Follow FIDALLY on Instagram (@myfidally)"
+            title="Instagram · @myfidally"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            <span>@myfidally</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/company/fidally/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-pill social-linkedin"
+            aria-label="Follow FIDALLY on LinkedIn"
+            title="LinkedIn · FIDALLY"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <button type="button" class="contact-trigger" id="openContactBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>Contact Us</span>
+          </button>
+          <a href="#hero" class="back-top" aria-label="Back to top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m18 15-6-6-6 6" />
+            </svg>
+            <span>Top</span>
+          </a>
         </div>
+      </div>
+
+      <div class="wrap footer-bottom">
+        <span>&copy; 2026 FIDALLY · Zentra Technologies. All rights reserved.</span>
+        <span>Designed to complement, never replace, human relationships.</span>
       </div>
     </footer>
 
+    <!-- App Prototype Fullscreen Lightbox Modal -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lbTitle"
+      hidden
+    >
+      <div class="lb-backdrop" id="lbBackdrop"></div>
+      <div class="lb-dialog">
+        <div class="lb-head">
+          <div>
+            <span class="hw-badge" id="lbStep">01 / 04</span>
+            <h3 id="lbTitle">Home Dashboard</h3>
+          </div>
+          <button type="button" class="ctrl-ic lb-close" id="lbClose" aria-label="Close preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="lb-body">
+          <button type="button" class="ctrl-ic lb-nav" id="lbPrev" aria-label="Previous screenshot">
+            ←
+          </button>
+          <img id="lbImg" src="./images/Prototypes/Home.png" alt="Expanded mobile app screenshot" />
+          <button type="button" class="ctrl-ic lb-nav" id="lbNext" aria-label="Next screenshot">
+            →
+          </button>
+        </div>
+
+        <p class="lb-desc" id="lbDesc"></p>
+      </div>
+    </div>
+
+    <!-- Contact Us Modal -->
+    <div
+      class="lightbox contact-modal"
+      id="contactModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contactTitle"
+      hidden
+    >
+      <div class="lb-backdrop" id="contactBackdrop"></div>
+      <div class="lb-dialog contact-dialog">
+        <div class="lb-head">
+          <div>
+            <span class="hw-badge">GET IN TOUCH</span>
+            <h3 id="contactTitle">Contact Team Zentra</h3>
+          </div>
+          <button type="button" class="ctrl-ic lb-close" id="contactClose" aria-label="Close contact dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="contact-sub">
+          Have a question about FIDALLY, prototype testing, or Team Zentra?
+          Reach out directly or follow our build journey on Instagram and LinkedIn.
+        </p>
+
+        <div class="contact-meta">
+          <span class="contact-live-dot" aria-hidden="true"></span>
+          <span>Usually replies within 24 hours · Colombo, Sri Lanka</span>
+        </div>
+
+        <div class="contact-channels">
+          <div class="footer-contact modal-email-bar">
+            <a class="footer-mail" href="mailto:hellofidaly@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>hellofidaly@gmail.com</span>
+            </a>
+            <button
+              type="button"
+              class="copy-mail"
+              id="copyMailBtn"
+              aria-label="Copy email address"
+              title="Copy email address"
+            >
+              <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+
+          <div class="contact-socials">
+            <a
+              href="https://www.instagram.com/myfidally/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-contact modal-email-bar insta-bar"
+            >
+              <span class="footer-mail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                <span>@myfidally</span>
+              </span>
+              <span class="insta-go">Follow ↗</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/company/fidally/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-contact modal-email-bar linkedin-bar"
+            >
+              <span class="footer-mail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <span>LinkedIn · FIDALLY</span>
+              </span>
+              <span class="linkedin-go">Follow ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="topic-wrap">
+            <span class="topic-label">Topic</span>
+            <div class="topic-pills" id="contactTopics" role="group" aria-label="Inquiry topic">
+              <button type="button" class="topic-pill on" data-topic="General">General</button>
+              <button type="button" class="topic-pill" data-topic="Early Access">Early Access</button>
+              <button type="button" class="topic-pill" data-topic="SDGP / Demo">SDGP / Demo</button>
+              <button type="button" class="topic-pill" data-topic="Partnership">Partnership</button>
+            </div>
+          </div>
+          <div class="contact-row">
+            <label class="contact-field">
+              <span>Your name</span>
+              <input type="text" id="contactName" placeholder="Alex Perera" required autocomplete="name" />
+            </label>
+            <label class="contact-field">
+              <span>Your email</span>
+              <input type="email" id="contactEmail" placeholder="you@example.com" required autocomplete="email" />
+            </label>
+          </div>
+          <label class="contact-field">
+            <span>Message</span>
+            <textarea id="contactMsg" rows="3" placeholder="Tell us what you'd like to ask about FIDALLY…" required></textarea>
+          </label>
+          <div class="contact-foot">
+            <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn p" id="contactSubmitBtn">Send Message →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <script src="./js/splash.js" defer></script>
-    <script src="./js/main.js"></script>
+    <script src="./js/main.js" defer></script>
   </body>
 </html>
