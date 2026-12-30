@@ -3183,6 +3183,17 @@ footer {
   transform: translateY(-1px);
 }
 
+.social-pill.social-linkedin svg {
+  color: #38bdf8;
+}
+
+.social-pill.social-linkedin:hover {
+  border-color: rgba(56, 189, 248, 0.68);
+  background: linear-gradient(135deg, rgba(10, 102, 194, 0.34), rgba(37, 99, 235, 0.24));
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.26);
+}
+
 .contact-trigger {
   display: inline-flex;
   align-items: center;
@@ -3261,6 +3272,12 @@ footer {
   gap: 8px;
 }
 
+.contact-socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
 .insta-bar .footer-mail svg {
   color: #f472b6;
 }
@@ -3276,6 +3293,27 @@ footer {
   border: 1px solid rgba(244, 114, 182, 0.35);
   background: rgba(190, 24, 93, 0.2);
   color: #fbcfe8;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.linkedin-bar .footer-mail svg {
+  color: #38bdf8;
+}
+
+.linkedin-bar:hover {
+  border-color: rgba(56, 189, 248, 0.62);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+}
+
+.linkedin-go {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: rgba(10, 102, 194, 0.28);
+  color: #bae6fd;
   font-family: var(--font-mono);
   font-size: 0.69rem;
   font-weight: 600;
@@ -5312,6 +5350,9 @@ footer {
     gap: 6px;
   }
   .contact-row {
+    grid-template-columns: 1fr;
+  }
+  .contact-socials {
     grid-template-columns: 1fr;
   }
   .contact-foot .btn {
